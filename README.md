@@ -33,3 +33,4 @@ Add authentication, database-backed project saving, per-user rate limits and quo
 - `server.js` — secure server-side API route
 - `.env.example` — environment configuration template
 - `package.json` — Node dependencies and run scripts
+- Cloudflare deployment update.
