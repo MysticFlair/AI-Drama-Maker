@@ -4,484 +4,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Drama Maker — Cinematic Studio</title>
+<title>AI Drama Maker 3.0</title>
 <style>
-:root {
-  --bg:#0b0c12;
-  --panel:#151722;
-  --line:#2c3042;
-  --text:#f5f5fb;
-  --muted:#a1a3b5;
-  --purple:#8b5cf6;
-  --pink:#d946ef;
-  --gold:#f5c76b;
-}
+:root{--bg:#090b13;--panel:#151a29;--line:#303950;--text:#f5f6ff;--muted:#a4adc2;--purple:#8b5cf6;--blue:#3978e8;--green:#16a37a}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at top right,#28183d 0,#0b0c12 45%);
-  font-family:Inter,system-ui,Arial;
-  color:var(--text);
-}
-.wrap{max-width:1200px;margin:auto;padding:20px}
-.top{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:10px 0 20px;border-bottom:1px solid #ffffff15
-}
-.brand{display:flex;gap:12px;align-items:center;font-weight:800}
-.logo{
-  display:grid;place-items:center;width:42px;height:42px;
-  border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink))
-}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px}
-.pill{
-  font-size:11px;color:#c4b5fd;border:1px solid #8b5cf655;
-  border-radius:30px;padding:8px 12px
-}
-.hero{padding:35px 0 25px}
-.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c4b5fd;font-weight:800}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}
-.hero h1 span{
-  background:linear-gradient(90deg,#c4b5fd,#f0abfc,#f5c76b);
-  color:transparent;background-clip:text
-}
-.hero p{max-width:700px;color:var(--muted);line-height:1.6}
-.features{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 25px}
-.features span{
-  background:#201a31;border:1px solid #4b3768;color:#d9c9ff;
-  border-radius:20px;padding:6px 10px;font-size:11px
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:18px;padding:20px;margin-bottom:16px
-}
+body{margin:0;background:radial-gradient(ellipse at top right,#292044,#090b13 55%);font-family:Arial,system-ui;color:var(--text)}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 20px}
+.brand{font-size:20px;font-weight:900}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.version{border:1px solid #7255bd;color:#cdbbff;padding:8px 12px;border-radius:30px;font-size:11px}
+.hero{text-align:center;padding:35px 10px 25px}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:10px 0}
+.hero h1 span{color:#c4a5ff}
+.hero p{color:var(--muted);line-height:1.6;max-width:650px;margin:auto}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;text-align:left;color:var(--text)}
+.mode.active{border:2px solid var(--purple);background:#211b35}
+.mode h2{margin:8px 0;font-size:20px}.mode p{color:var(--muted);font-size:13px;line-height:1.5}
+.icon{font-size:30px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0}
 .panel h2{font-size:18px;margin:0 0 16px}
-.panel h3{font-size:14px;color:#d9c9ff;margin:18px 0 8px}
 .field{margin:13px 0}
-.field label{display:block;color:#bfc0d0;font-size:12px;margin-bottom:7px}
-.field input,.field textarea,.field select{
-  width:100%;background:#0d0f17;color:white;border:1px solid #34374b;
-  border-radius:10px;padding:12px;font:inherit
-}
-.field textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:12px;color:#c4c9d7;margin-bottom:7px}
+input,textarea,select{width:100%;padding:12px;background:#0b0e18;border:1px solid #39445c;border-radius:10px;color:white;font:inherit}
+textarea{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{
-  border:0;border-radius:10px;padding:12px 16px;
-  background:linear-gradient(100deg,var(--purple),#a855f7);
-  color:white;font-weight:750;cursor:pointer;margin:4px 3px 4px 0
-}
-.btn.secondary{background:#25283a;border:1px solid var(--line)}
-.btn.gold{background:linear-gradient(100deg,#a87928,#d9a441);color:#17120a}
+.btn{background:linear-gradient(100deg,#7951db,#a44fe0);border:0;color:white;padding:13px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn.blue{background:linear-gradient(100deg,#2869d6,#438fe9)}
+.btn.green{background:linear-gradient(100deg,#087d62,#16a37a)}
+.btn.gray{background:#293147;border:1px solid #414c65}
 .btn:disabled{opacity:.5;cursor:wait}
-.result{
-  min-height:340px;white-space:pre-wrap;line-height:1.65;
-  color:#dedfed;background:#0d0f17;border:1px solid #303346;
-  border-radius:12px;padding:15px;overflow-wrap:anywhere;
-  max-height:750px;overflow:auto
-}
-.status{font-size:12px;color:var(--muted);margin:10px 0;min-height:18px}
-.hint{font-size:11px;color:#9b9db1;line-height:1.5;margin-top:13px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.stage{
-  border:1px solid #4b3768;background:#201a31;padding:13px;
-  border-radius:12px;margin:12px 0
-}
-.stage strong{color:#d9c9ff}
-footer{text-align:center;color:#777b91;font-size:11px;padding:30px 0}
-@media(max-width:760px){
-  .grid,.two{grid-template-columns:1fr}
-  .wrap{padding:14px}
-}
+.full{width:100%;margin-top:10px}
+.hidden{display:none!important}
+.status{color:#b7c3df;font-size:12px;min-height:22px;margin-top:12px}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:#0a0d16;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:220px;max-height:650px;overflow:auto;font-size:13px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.step{background:#252b3d;border:1px solid #414c65;border-radius:20px;padding:7px 10px;font-size:11px;color:#d9dff0}
+.hint{font-size:11px;color:var(--muted);line-height:1.5}
+footer{text-align:center;padding:30px;color:#788198;font-size:11px}
+@media(max-width:650px){.modes,.two{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:15px}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
-
-<header class="top">
-  <div class="brand">
-    <div class="logo">🎬</div>
-    <div>AI DRAMA MAKER<small>CINEMATIC SERIES CREATOR</small></div>
-  </div>
-  <span class="pill">VERSION 2.0</span>
+<header>
+ <div class="brand">🎬 AI DRAMA MAKER<small>YOUR PERSONAL DRAMA PRODUCTION STUDIO</small></div>
+ <span class="version">VERSION 3.0</span>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">Your story. Your cinematic universe.</div>
-  <h1>Create your own <span>cinematic drama.</span></h1>
-  <p>
-    Develop original story concepts, build character identities, create
-    detailed Google Flow / Veo prompts, and continue your drama one episode
-    at a time.
-  </p>
-  <div class="features">
-    <span>3 Story Concepts</span>
-    <span>Story Bible</span>
-    <span>4-View Character Reference</span>
-    <span>Identity Locks</span>
-    <span>Flow / Veo Prompts</span>
-    <span>Episode Continuity</span>
-  </div>
+ <h1>Create Your <span>Cinematic Drama</span></h1>
+ <p>From a simple story idea to complete characters, episodes, and detailed Google Flow / Veo prompts. You control the story. AI helps with production.</p>
 </section>
 
-<div class="grid">
-
-<section>
-
-<div class="panel">
-  <h2>✦ 1. Drama Project Information</h2>
-
-  <div class="field">
-    <label>Project Title (Optional)</label>
-    <input id="title" placeholder="Your drama title">
-  </div>
-
-  <div class="field">
-    <label>Your Original Story Idea *</label>
-    <textarea id="idea" placeholder="Ilagay dito ang iyong story idea. Kahit simple lamang, palalawakin ito ng AI at gagawa ng tatlong magkakaibang story concepts."></textarea>
-  </div>
-
-  <div class="two">
-    <div class="field">
-      <label>Genre</label>
-      <select id="genre">
-        <option>Romance & Drama</option>
-        <option>Family Secret & Revenge</option>
-        <option>Fantasy Romance</option>
-        <option>Thriller & Mystery</option>
-        <option>Comedy Drama</option>
-        <option>Action & Suspense</option>
-        <option>Crime Drama</option>
-        <option>Horror & Supernatural</option>
-        <option>Science Fiction</option>
-        <option>Historical Drama</option>
-        <option>Mixed Genre</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Language</label>
-      <select id="language">
-        <option>Tagalog</option>
-        <option>English</option>
-        <option>Taglish</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="two">
-    <div class="field">
-      <label>Visual Style</label>
-      <select id="style">
-        <option>Korean hyper-realistic 3D</option>
-        <option>Hyper-realistic 3D cinematic realism</option>
-        <option>Hollywood cinematic realism</option>
-        <option>Hong Kong crime-drama atmosphere</option>
-        <option>2D animation</option>
-        <option>Anime</option>
-        <option>Photorealistic live action</option>
-        <option>Fantasy cinematic realism</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Episode Duration</label>
-      <select id="duration">
-        <option>60 seconds</option>
-        <option>30 seconds</option>
-        <option>3 minutes</option>
-        <option>5 minutes</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="field">
-    <label>Season Length</label>
-    <select id="episodes">
-      <option>30 episodes</option>
-      <option>10 episodes</option>
-      <option>20 episodes</option>
-      <option>50 episodes</option>
-      <option>80 episodes</option>
-    </select>
-  </div>
+<h2 style="font-size:17px">Choose Your Production Mode</h2>
+<div class="modes">
+ <button class="mode active" id="oneMode" onclick="setMode('one')">
+  <div class="icon">⚡</div><h2>ONE-CLICK MODE</h2>
+  <p>Simple workflow. Generate concepts, choose your favorite, then produce your drama with fewer steps.</p>
+ </button>
+ <button class="mode" id="guidedMode" onclick="setMode('guided')">
+  <div class="icon">🎬</div><h2>GUIDED MODE</h2>
+  <p>Full control. Review story, character references, episode prompts, and continuity at every stage.</p>
+ </button>
 </div>
 
 <div class="panel">
-  <h2>✦ 2. Story Selection</h2>
-
-  <div class="stage">
-    <strong>STEP 1 — GENERATE STORY CONCEPTS</strong>
-    <p class="hint">
-      Magbibigay ang AI ng tatlong magkakaibang story concepts na
-      nakabase sa iyong original idea. Pumili muna ng isang concept.
-    </p>
-    <button class="btn" id="storyBtn" onclick="generateStage('story')">
-      ✦ Generate 3 Story Concepts
-    </button>
-  </div>
-
-  <div class="field">
-    <label>Selected Story Concept</label>
-    <input id="selectedConcept" placeholder="Ilagay ang napiling title o Concept 1, 2, o 3">
-  </div>
-
-  <div class="field">
-    <label>Story Bible (Paste the approved Story Bible here)</label>
-    <textarea id="storyBible" placeholder="Ilagay dito ang approved Story Bible mula sa naunang output."></textarea>
-  </div>
-
-  <div class="hint">
-    Tip: Kopyahin ang napili mong story concept at Story Bible mula sa
-    generated result at ilagay sa fields sa itaas bago magpatuloy.
-  </div>
+ <h2>1. Drama Project Details</h2>
+ <div class="field"><label>Project Title</label><input id="title" placeholder="Enter your drama title"></div>
+ <div class="field"><label>Story Idea *</label><textarea id="idea" placeholder="Describe your story idea here..."></textarea></div>
+ <div class="two">
+  <div class="field"><label>Genre</label><select id="genre">
+   <option>Romance & Drama</option><option>Family Secret & Revenge</option><option>Fantasy Romance</option><option>Thriller & Mystery</option><option>Comedy Drama</option><option>Action & Suspense</option>
+  </select></div>
+  <div class="field"><label>Language</label><select id="language"><option>Tagalog</option><option>English</option><option>Taglish</option></select></div>
+ </div>
+ <div class="two">
+  <div class="field"><label>Visual Style</label><select id="style">
+   <option>Korean hyper-realistic 3D</option><option>Hyper-realistic 3D</option><option>Cinematic realism</option><option>2D animation</option><option>Anime</option>
+  </select></div>
+  <div class="field"><label>Episode Duration</label><select id="duration">
+   <option>60 seconds</option><option>30 seconds</option><option>3 minutes</option><option>5 minutes</option><option>10 minutes</option>
+  </select></div>
+ </div>
+ <div class="field"><label>Number of Episodes</label><select id="episodes">
+  <option>30 episodes</option><option>10 episodes</option><option>20 episodes</option><option>50 episodes</option>
+ </select></div>
+ <button class="btn full" id="storyBtn" onclick="generateStage('story')">✨ GENERATE 3 STORY CONCEPTS</button>
+ <div class="status" id="status"></div>
 </div>
 
 <div class="panel">
-  <h2>✦ 3. Production Workflow</h2>
-
-  <div class="stage">
-    <strong>STEP 2 — GO: REFERENCES + EPISODE 1</strong>
-    <p class="hint">
-      Ihahanda ang character identity locks, four-view character
-      reference prompts, location references, at Episode 1.
-    </p>
-    <button class="btn gold" id="goBtn" onclick="generateStage('go')">
-      GO — Start Production
-    </button>
-  </div>
-
-  <div class="stage">
-    <strong>STEP 3 — NEXT EPISODE</strong>
-    <div class="field">
-      <label>Episode Number</label>
-      <input id="episodeNumber" type="number" min="2" value="2">
-    </div>
-    <button class="btn" id="nextBtn" onclick="generateStage('next')">
-      NEXT — Generate One Episode
-    </button>
-  </div>
-
-  <div class="stage">
-    <strong>STEP 4 — REVISION</strong>
-    <div class="field">
-      <label>What should the AI revise?</label>
-      <textarea id="revisionRequest" placeholder="Halimbawa: Ayusin ang dialogue sa Clip 3. Si Victor lamang ang dapat magsalita. Panatilihin ang lahat ng ibang detalye."></textarea>
-    </div>
-    <button class="btn secondary" id="reviseBtn" onclick="generateStage('revise')">
-      Revise Selected Content
-    </button>
-  </div>
+ <h2>2. Choose Your Story</h2>
+ <div class="field"><label>Selected Story Concept / Title</label><input id="selectedConcept" placeholder="Enter the title of your chosen concept"></div>
+ <div class="hint">Basahin ang tatlong concepts sa output. Ilagay rito ang eksaktong title ng napili mong concept.</div>
+ <div class="field"><label>Story Bible</label><textarea id="storyBible" placeholder="Paste the Story Bible here. You can use the recommended concept's Story Bible or your chosen concept's developed details."></textarea></div>
+ <button class="btn green full" onclick="generateStage('go')">🚀 GO — GENERATE REFERENCES + EPISODE 1</button>
 </div>
 
 <div class="panel">
-  <h2>✦ 4. Continuity Records</h2>
-
-  <div class="field">
-    <label>Character Reference Locks</label>
-    <textarea id="characterReferences" placeholder="I-paste ang established character identity, face, wardrobe, voice, at character tags."></textarea>
-  </div>
-
-  <div class="field">
-    <label>Location Reference Locks</label>
-    <textarea id="locationReferences" placeholder="I-paste ang established locations, architecture, furniture, lighting, at props."></textarea>
-  </div>
-
-  <div class="field">
-    <label>Previous Episode Continuity Notes</label>
-    <textarea id="continuityNotes" placeholder="I-paste ang previous episode ending, character positions, injuries, props, secrets, at unresolved conflicts."></textarea>
-  </div>
-
-  <p class="hint">
-    Important: Itago at dalhin ang Story Bible at continuity notes sa
-    susunod na generation. Hindi awtomatikong permanenteng nai-save
-    sa server ang buong story history.
-  </p>
-</div>
-
-</section>
-
-<section>
-<div class="panel">
-  <h2>✦ AI Generated Output</h2>
-  <div class="status" id="status">Ready for story development.</div>
-  <div class="result" id="result">Your generated story concepts, Story Bible, character references, and episode prompts will appear here.</div>
-
-  <div class="actions">
-    <button class="btn secondary" onclick="copyResult()">Copy Output</button>
-    <button class="btn secondary" onclick="downloadResult()">Download TXT</button>
-    <button class="btn secondary" onclick="clearResult()">Clear</button>
-  </div>
-
-  <p class="hint">
-    Review and save each generated result before moving to the next
-    production stage. Use the Story Bible and continuity fields to
-    carry established details into later episodes.
-  </p>
+ <h2>3. Episode Production</h2>
+ <div class="field"><label>Episode Number</label><input id="episodeNumber" type="number" min="2" value="2"></div>
+ <div class="field"><label>Character References / Identity Locks</label><textarea id="characterReferences" placeholder="Paste established character identity and appearance locks."></textarea></div>
+ <div class="field"><label>Location References / Locks</label><textarea id="locationReferences" placeholder="Paste established location descriptions and locks."></textarea></div>
+ <div class="field"><label>Previous Episode Continuity Notes</label><textarea id="continuityNotes" placeholder="Paste the previous episode's continuity record."></textarea></div>
+ <button class="btn blue full" onclick="generateStage('next')">▶ NEXT EPISODE</button>
 </div>
 
 <div class="panel">
-  <h2>✦ Character Reference Standard</h2>
-  <p class="hint">Every important character must use exactly these four views:</p>
-  <ol class="hint">
-    <li>Front Face Close-up</li>
-    <li>Full Body Front View</li>
-    <li>Full Body Rear View</li>
-    <li>Face Close-up Side Profile</li>
-  </ol>
-  <p class="hint">
-    No Full Body Side View. Keep the same face, age, hairstyle, body,
-    wardrobe, and identity across all four views.
-  </p>
+ <h2>4. Revise a Scene or Clip</h2>
+ <div class="field"><label>What should AI revise?</label><textarea id="revisionRequest" placeholder="Example: Revise Clip 3 only. Correct the speaker dialogue and character movements. Preserve all other details."></textarea></div>
+ <button class="btn full" onclick="generateStage('revise')">✏️ REVISE REQUESTED PART</button>
 </div>
 
-</section>
+<div class="panel">
+ <h2>5. Production Output</h2>
+ <div class="steps"><span class="step">Story Concepts</span><span class="step">Story Bible</span><span class="step">Character Locks</span><span class="step">Episodes</span><span class="step">Flow Prompts</span></div>
+ <div class="output" id="result">Your generated drama content will appear here.</div>
+ <div class="two" style="margin-top:12px">
+  <button class="btn gray" onclick="copyResult()">📋 COPY ALL</button>
+  <button class="btn gray" onclick="downloadResult()">⬇ DOWNLOAD TXT</button>
+ </div>
+ <button class="btn gray full" onclick="clearResult()">CLEAR OUTPUT</button>
 </div>
 
-<footer>
-AI DRAMA MAKER · CHATGPT WRITES · GOOGLE FLOW CREATES
-</footer>
+<div class="panel">
+ <h2>💾 Project Saving</h2>
+ <p class="hint">Your project details and production notes are saved in this browser on this device. This is local browser saving, not cloud account storage.</p>
+ <div class="two">
+  <button class="btn green" onclick="saveProject()">SAVE PROJECT</button>
+  <button class="btn gray" onclick="loadProject()">LOAD SAVED PROJECT</button>
+ </div>
+ <button class="btn gray full" onclick="clearSaved()">DELETE SAVED PROJECT</button>
+ <div class="status" id="saveStatus"></div>
+</div>
 
+<footer>AI DRAMA MAKER 3.0 · CHATGPT WRITES · GOOGLE FLOW CREATES</footer>
 </div>
 
 <script>
-let output = "";
+let output='';
+let mode='one';
+const fields=['title','idea','genre','language','style','duration','episodes','selectedConcept','storyBible','episodeNumber','characterReferences','locationReferences','continuityNotes','revisionRequest'];
 
-function getProjectData() {
-  return {
-    title: document.getElementById("title").value.trim(),
-    idea: document.getElementById("idea").value.trim(),
-    genre: document.getElementById("genre").value,
-    language: document.getElementById("language").value,
-    visualStyle: document.getElementById("style").value,
-    duration: document.getElementById("duration").value,
-    episodeCount: document.getElementById("episodes").value,
-    selectedConcept: document.getElementById("selectedConcept").value.trim(),
-    storyBible: document.getElementById("storyBible").value.trim(),
-    episodeNumber: document.getElementById("episodeNumber").value,
-    continuityNotes: document.getElementById("continuityNotes").value.trim(),
-    characterReferences: document.getElementById("characterReferences").value.trim(),
-    locationReferences: document.getElementById("locationReferences").value.trim(),
-    revisionRequest: document.getElementById("revisionRequest").value.trim()
-  };
+function setMode(value){
+ mode=value;
+ document.getElementById('oneMode').classList.toggle('active',value==='one');
+ document.getElementById('guidedMode').classList.toggle('active',value==='guided');
+ document.getElementById('status').textContent=value==='one'?'One-Click Mode selected. Follow the main steps to produce your drama.':'Guided Mode selected. Review and complete each production stage.';
 }
 
-async function generateStage(action) {
-  const project = getProjectData();
+function getProject(){
+ const p={};
+ fields.forEach(id=>p[id]=document.getElementById(id).value);
+ return p;
+}
 
-  if (action === "story" && (!project.idea || project.idea.length < 10)) {
-    alert("Please enter a story idea with at least 10 characters.");
-    return;
-  }
+function saveProject(silent=false){
+ try{
+  localStorage.setItem('aiDramaMakerProjectV3',JSON.stringify(getProject()));
+  if(!silent)document.getElementById('saveStatus').textContent='Project saved on this browser.';
+ }catch(e){
+  document.getElementById('saveStatus').textContent='Unable to save project in this browser.';
+ }
+}
 
-  if (action !== "story" && !project.storyBible && action !== "revise") {
-    alert("Please paste your approved Story Bible first.");
-    return;
-  }
+function loadProject(){
+ try{
+  const p=JSON.parse(localStorage.getItem('aiDramaMakerProjectV3')||'null');
+  if(!p){document.getElementById('saveStatus').textContent='No saved project found.';return}
+  fields.forEach(id=>{if(p[id]!==undefined)document.getElementById(id).value=p[id]});
+  document.getElementById('saveStatus').textContent='Saved project loaded.';
+ }catch(e){
+  document.getElementById('saveStatus').textContent='Could not load saved project.';
+ }
+}
 
-  if (action !== "story" && !project.selectedConcept && action !== "revise") {
-    alert("Please enter your selected story concept first.");
-    return;
-  }
+function clearSaved(){
+ if(confirm('Delete the saved project from this browser?')){
+  localStorage.removeItem('aiDramaMakerProjectV3');
+  document.getElementById('saveStatus').textContent='Saved project deleted.';
+ }
+}
 
-  if (action === "revise" && !project.revisionRequest) {
-    alert("Please describe what you want to revise.");
-    return;
-  }
+async function generateStage(action){
+ const p=getProject();
+ if(action==='story' && p.idea.trim().length<10){alert('Please enter a story idea with at least 10 characters.');return}
+ if(action!=='story' && !p.selectedConcept.trim()){alert('Please enter your selected story concept first.');return}
+ if(action!=='story' && !p.storyBible.trim()){alert('Please paste your Story Bible first.');return}
+ if(action==='revise' && !p.revisionRequest.trim()){alert('Please describe what you want to revise.');return}
+ if(action==='next' && Number(p.episodeNumber)<2){alert('Episode number must be 2 or higher.');return}
 
-  if (action === "next" && Number(project.episodeNumber) < 2) {
-    alert("Episode number must be 2 or higher.");
-    return;
-  }
+ const status=document.getElementById('status');
+ const result=document.getElementById('result');
+ const buttons=[...document.querySelectorAll('.panel button')];
+ buttons.forEach(b=>b.disabled=true);
+ status.textContent='AI is working on your drama. Please wait...';
+ result.textContent='Generating. Do not close this page...';
 
-  const buttons = [
-    "storyBtn", "goBtn", "nextBtn", "reviseBtn"
-  ];
+ const payload={
+  action,
+  title:p.title,
+  idea:p.idea,
+  genre:p.genre,
+  language:p.language,
+  visualStyle:p.style,
+  duration:p.duration,
+  episodeCount:p.episodes,
+  packageType:'Story Bible + Character References + Episode + Flow prompts',
+  selectedConcept:p.selectedConcept,
+  storyBible:p.storyBible,
+  episodeNumber:p.episodeNumber,
+  characterReferences:p.characterReferences,
+  locationReferences:p.locationReferences,
+  continuityNotes:p.continuityNotes,
+  revisionRequest:p.revisionRequest
+ };
 
-  buttons.forEach(id => {
-    document.getElementById(id).disabled = true;
+ try{
+  const response=await fetch('/api/generate',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(payload)
   });
-
-  const status = document.getElementById("status");
-  const result = document.getElementById("result");
-
-  const labels = {
-    story: "Developing three different story concepts and Story Bible...",
-    go: "Preparing character references, location locks, and Episode 1...",
-    next: "Generating your selected episode...",
-    revise: "Revising the requested content..."
-  };
-
-  status.textContent = labels[action];
-  result.textContent = "Please wait while the AI develops your production...";
-  output = "";
-
-  try {
-    const payload = {
-      ...project,
-      action
-    };
-
-    const response = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Generation failed.");
-    }
-
-    output = data.result || "";
-    result.textContent = output;
-    status.textContent = "Generation complete. Review and save your output.";
-
-  } catch (error) {
-    result.textContent = "Unable to generate. " + error.message;
-    status.textContent = "Generation error. Please try again.";
-  } finally {
-    buttons.forEach(id => {
-      document.getElementById(id).disabled = false;
-    });
-  }
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Generation failed');
+  output=data.result||'No output returned.';
+  result.textContent=output;
+  status.textContent='Generation complete. Remember to save important continuity notes.';
+  saveProject(true);
+ }catch(e){
+  result.textContent='Generation error: '+e.message+'\n\nPlease check your internet connection and try again.';
+  status.textContent='Generation failed.';
+ }finally{
+  buttons.forEach(b=>b.disabled=false);
+ }
 }
 
-function copyResult() {
-  if (!output) {
-    alert("Generate a result first.");
-    return;
-  }
-
-  navigator.clipboard.writeText(output)
-    .then(() => alert("Copied to clipboard."))
-    .catch(() => alert("Copy failed. Please use Download TXT."));
+function copyResult(){
+ if(!output){alert('No generated output to copy.');return}
+ navigator.clipboard.writeText(output).then(()=>alert('Copied successfully!')).catch(()=>alert('Copy failed. Please use Download TXT.'));
 }
 
-function downloadResult() {
-  if (!output) {
-    alert("Generate a result first.");
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(
-    new Blob([output], { type: "text/plain;charset=utf-8" })
-  );
-  link.download = "ai-drama-output.txt";
-  link.click();
-  URL.revokeObjectURL(link.href);
+function downloadResult(){
+ if(!output){alert('No generated output to download.');return}
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}));
+ a.download='AI-Drama-Maker-Output.txt';
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
 
-function clearResult() {
-  output = "";
-  document.getElementById("result").textContent =
-    "Your generated output will appear here.";
-  document.getElementById("status").textContent = "Ready.";
+function clearResult(){
+ output='';
+ document.getElementById('result').textContent='Your generated drama content will appear here.';
+ document.getElementById('status').textContent='';
 }
 </script>
-
 </body>
 </html>
